@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Index</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#0b1220;color:white;}
+button{cursor:pointer;transition:.3s;}button:hover{opacity:.8;}
+.auth-page,.home-page,.perfil-page,.perfil-publico,.chat-page,.secret-page,.adm-page{display:none;flex-direction:column;align-items:center;justify-content:center;height:100vh;}
+.auth-page input,.auth-page button{margin:5px;padding:12px;width:90%;max-width:320px;border-radius:10px;border:none;font-size:18px;}
+.auth-page button{background:#3498db;color:white;font-weight:bold;}
+header{background:#1b233a;text-align:center;padding:10px;font-size:26px;font-weight:bold;border-bottom:1px solid #3498db;width:100%;}
+.search-bar{display:flex;justify-content:center;background:#1b233a;padding:10px;width:100%;}
+.search-bar input{width:90%;max-width:400px;padding:10px;border-radius:10px;border:1px solid #3498db;background:#0b1220;color:white;}
+.feed{flex:1;padding:10px;overflow-y:auto;width:100%;}
+.post{background:#1b233a;border-radius:15px;padding:10px;margin-bottom:15px;}
+.post-header{display:flex;align-items:center;}
+.post-header img{width:50px;height:50px;border-radius:50%;border:2px solid #3498db;margin-right:10px;object-fit:cover;}
+.post-content img,.post-content video{width:100%;border-radius:10px;margin-top:8px;}
+.post-actions{display:flex;align-items:center;gap:10px;margin-top:10px;}
+.like-btn{border:2px solid #3498db;border-radius:50%;background:none;color:red;font-size:22px;}
+.comment-section{margin-top:10px;border-top:1px solid #3498db;padding-top:5px;}
+.comment-section input{width:80%;border-radius:10px;border:none;padding:8px;background:#0b1220;color:white;}
+.comment-section button{background:#3498db;border:none;border-radius:10px;margin-left:5px;padding:8px 12px;color:white;font-weight:bold;}
+.comment{margin-top:5px;background:#0b1220;padding:5px;border-radius:8px;}
+.bottom-nav{display:flex;justify-content:space-around;padding:10px 0;background:#1b233a;border-top:1px solid #3498db;border-radius:15px 15px 0 0;width:100%;}
+.bottom-nav button{font-size:26px;border:none;background:none;color:white;}
+.perfil-container{background:#1b233a;padding:25px;border-radius:20px;width:90%;max-width:400px;text-align:center;}
+.perfil-container img{width:120px;height:120px;border-radius:50%;border:3px solid #3498db;object-fit:cover;cursor:pointer;}
+.perfil-container h2{margin:10px 0 5px;}
+.perfil-container textarea{width:100%;height:60px;border-radius:10px;border:1px solid #3498db;background:#0b1220;color:white;padding:10px;}
+.perfil-botoes button{background:#3498db;border:none;color:white;padding:10px 20px;border-radius:12px;margin:5px;font-weight:bold;}
+.perfil-stats{margin-top:10px;}
+.perfil-stats span{margin:0 10px;font-weight:bold;color:#3498db;}
+.voltar-btn{margin-bottom:15px;background:none;border:2px solid #3498db;color:#3498db;padding:10px 25px;border-radius:12px;font-weight:bold;align-self:flex-start;cursor:pointer;}
+/* PERFIL PÚBLICO */
+.perfil-publico .perfil-container{background:#1b233a;padding:25px;border-radius:20px;width:90%;max-width:400px;text-align:center;}
+.perfil-publico .perfil-container img{width:120px;height:120px;border-radius:50%;border:3px solid #3498db;margin-bottom:10px;}
+.perfil-publico .perfil-container h2{margin:10px 0 5px;}
+.perfil-publico .perfil-container p{margin:5px 0;}
+.perfil-publico .perfil-container button{background:none;border:2px solid #3498db;color:#3498db;padding:10px 20px;border-radius:12px;margin:5px;font-weight:bold;cursor:pointer;transition:0.3s;}
+.perfil-publico .perfil-container button:hover{background:#3498db;color:white;}
+/* CHAT */
+.chat-page{flex-direction:column;width:100%;padding:10px;box-sizing:border-box;}
+.chat-list{width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:10px;}
+.chat-list button{border:2px solid #3498db;background:none;color:#3498db;padding:10px 20px;border-radius:12px;font-weight:bold;cursor:pointer;transition:.3s;}
+.chat-list button:hover{background:#3498db;color:white;}
+.chat-window{display:none;flex-direction:column;align-items:center;width:100%;}
+.chat-window #mensagensChat{width:100%;height:300px;overflow-y:auto;background:#1b233a;border-radius:15px;padding:10px;margin-bottom:10px;}
+.chat-input{display:flex;width:100%;gap:5px;}
+.chat-input input{flex:1;padding:10px;border-radius:10px;border:1px solid #3498db;background:#0b1220;color:white;}
+.chat-input button{background:#3498db;border:none;color:white;padding:10px 20px;border-radius:12px;}
+/* BOTÕES SECRETS 🔒 */
+.secret-btn{border:2px solid #3498db;background:none;color:#3498db;padding:10px 20px;border-radius:12px;margin:5px;font-weight:bold;cursor:pointer;}
+.secret-btn:hover{background:#3498db;color:white;}
+.secret-page{display:none;flex-direction:column;align-items:center;width:100%;padding:10px;box-sizing:border-box;}
+/* ADM */
+.adm-page{display:none;flex-direction:column;align-items:center;width:100%;padding:10px;box-sizing:border-box;background:#1b233a;}
+.adm-page table{width:90%;max-width:600px;border-collapse:collapse;}
+.adm-page th, .adm-page td{border:1px solid #3498db;padding:8px;text-align:center;}
+.adm-page th{background:#3498db;color:white;}
+.adm-page td{color:white;}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="authPage" class="auth-page" style="display:flex;">
+<h1>Bem-vindo ao <span style="color:#3498db;">Index</span></h1>
+<input type="text" id="username" placeholder="Nome de usuário">
+<input type="password" id="password" placeholder="Senha">
+<button onclick="login()">Entrar</button>
+<button onclick="cadastro()">Cadastrar</button>
+</div>
+
+<!-- HOME -->
+<div id="homePage" class="home-page">
+<header>Index</header>
+<div class="search-bar">
+<input type="text" id="searchInput" placeholder="🔍 Pesquisar usuários..." oninput="pesquisarUsuarios()">
+</div>
+<div id="searchResults"></div>
+<div class="feed" id="feed"></div>
+<div class="bottom-nav">
+<button onclick="abrirHome()">🏠</button>
+<button onclick="abrirChat()">💬</button>
+<button onclick="postar()">➕</button>
+<button onclick="irPerfil()">👤</button>
+<button onclick="abrirSecrets()">🔒</button>
+<button onclick="abrirPainelADM()">🛠️</button>
+</div>
+</div>
+
+<!-- PERFIL PESSOAL -->
+<div id="perfilPage" class="perfil-page">
+<button class="voltar-btn" onclick="abrirHome()">← VOLTAR</button>
+<div class="perfil-container">
+<img id="fotoPerfil" src="https://via.placeholder.com/150" onclick="mudarFoto()">
+<h2 id="nomePerfil"></h2>
+<textarea id="bioPerfil" placeholder="Sua biografia..." disabled></textarea>
+<div class="perfil-stats">
+<span id="meusSeguidores">Seguidores: 0</span>
+<span id="meusSeguindo">Seguindo: 0</span>
+</div>
+<div class="perfil-botoes">
+<button onclick="editarPerfil()">Editar perfil</button>
+<button onclick="sair()">Sair</button>
+</div>
+<input type="file" id="inputFoto" accept="image/*" class="hidden" onchange="salvarNovaFoto(event)">
+</div>
+</div>
+
+<!-- PERFIL PÚBLICO -->
+<div id="perfilPublicoPage" class="perfil-publico">
+<button class="voltar-btn" onclick="abrirHome()">← VOLTAR</button>
+<div class="perfil-container">
+<img id="fotoOutro" src="">
+<h2 id="nomeOutro"></h2>
+<p id="bioOutro"></p>
+<p><b>Seguidores:</b> <span id="seguidoresOutro">0</span> | <b>Seguindo:</b> <span id="seguindoOutro">0</span></p>
+<button id="seguirBtn" onclick="alternarSeguir()">Seguir</button>
+<button onclick="abrirChatPrivado()">Enviar mensagem 💬</button>
+</div>
+</div>
+
+<!-- CHAT PRIVADO -->
+<div id="chatPage" class="chat-page">
+<button class="voltar-btn" onclick="abrirHome()">← VOLTAR</button>
+<div class="chat-list" id="chatList"></div>
+<div class="chat-window" id="chatWindow">
+<div id="mensagensChat"></div>
+<div class="chat-input">
+<input type="text" id="msgInput" placeholder="Digite uma mensagem...">
+<button onclick="enviarMensagem()">Enviar</button>
+</div>
+</div>
+</div>
+
+<!-- SECRETS 🔒 -->
+<div id="secretPage" class="secret-page">
+<button class="voltar-btn" onclick="abrirHome()">← VOLTAR</button>
+<h2>Área Secreta 🔒</h2>
+<button class="secret-btn" onclick="abrirSecretChat('bloco')">Bloco de notas ✍️</button>
+<button class="secret-btn" onclick="abrirSecretChat('fofoca')">Fofoca pública 😈</button>
+<button class="secret-btn" onclick="abrirSecretChat('publico')">Chat público 🌎</button>
+<div id="secretChats"></div>
+</div>
+
+<!-- ADM -->
+<div id="admPage" class="adm-page">
+<button class="voltar-btn" onclick="abrirHome()">← VOLTAR</button>
+<h2>Painel de Administração</h2>
+<table>
+<tr><th>Nome</th><th>Seguidores</th><th>Seguindo</th></tr>
+<tbody id="admTableBody"></tbody>
+</table>
+</div>
+
+<script>
+let usuarios=JSON.parse(localStorage.getItem("usuarios"))||[];
+let usuarioLogado=null;
+let posts=JSON.parse(localStorage.getItem("posts"))||[];
+let mensagens=JSON.parse(localStorage.getItem("mensagens"))||{};
+let usuarioVisualizado=null;
+let chatAtivo=null;
+
+// Salvar dados
+function salvarDados(){
+  localStorage.setItem("usuarios",JSON.stringify(usuarios));
+  localStorage.setItem("posts",JSON.stringify(posts));
+  localStorage.setItem("mensagens",JSON.stringify(mensagens));
+}
+
+// Cadastro e login
+function cadastro(){
+  const n=document.getElementById("username").value.trim();
+  const s=document.getElementById("password").value.trim();
+  if(!n || !s) return alert("Preencha tudo!");
+  if(usuarios.find(u=>u.nome===n)) return alert("Usuário já existe!");
+  usuarios.push({nome:n,senha:s,foto:"https://via.placeholder.com/150",bio:"",seguidores:[],seguindo:[]});
+  salvarDados();
+  alert("Cadastro realizado!");
+}
+function login(){
+  const n=document.getElementById("username").value.trim();
+  const s=document.getElementById("password").value.trim();
+  const u=usuarios.find(u=>u.nome===n && u.senha===s);
+  if(!u) return alert("Usuário ou senha incorretos!");
+  usuarioLogado=u;
+  abrirHome();
+}
+function sair(){usuarioLogado=null;abrirAuth();}
+
+// Abrir páginas
+function abrirAuth(){authPage.style.display="flex";homePage.style.display="none";perfilPage.style.display="none";perfilPublicoPage.style.display="none";chatPage.style.display="none";secretPage.style.display="none";admPage.style.display="none";}
+function abrirHome(){authPage.style.display="none";homePage.style.display="flex";perfilPage.style.display="none";perfilPublicoPage.style.display="none";chatPage.style.display="none";secretPage.style.display="none";admPage.style.display="none";carregarFeed();searchResults.innerHTML="";}
+function irPerfil(){homePage.style.display="none";perfilPage.style.display="flex";nomePerfil.innerText=usuarioLogado.nome;fotoPerfil.src=usuarioLogado.foto;bioPerfil.value=usuarioLogado.bio;atualizarStats();}
+function atualizarStats(){meusSeguidores.innerText="Seguidores: "+usuarioLogado.seguidores.length; meusSeguindo.innerText="Seguindo: "+usuarioLogado.seguindo.length;}
+
+// Editar perfil
+function editarPerfil(){bioPerfil.disabled=false;bioPerfil.focus();}
+function mudarFoto(){inputFoto.click();}
+function salvarNovaFoto(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{usuarioLogado.foto=ev.target.result;fotoPerfil.src=ev.target.result;usuarios[usuarios.findIndex(u=>u.nome===usuarioLogado.nome)]=usuarioLogado;salvarDados();};r.readAsDataURL(f);}
+
+// Feed
+function carregarFeed(){
+  feed.innerHTML="";
+  if(posts.length===0){feed.innerHTML="<p style='text-align:center;'>Nenhuma postagem ainda.</p>"; return;}
+  posts.forEach((p,i)=>{
+    const div=document.createElement("div"); div.className="post";
+    const liked = p.likes.includes(usuarioLogado.nome);
+    div.innerHTML=`
+      <div class="post-header"><img src="${p.fotoPerfil}"><h4>${p.usuario}</h4></div>
+      <div class="post-content">${p.midia.includes("video")?`<video controls src="${p.midia}"></video>`:`<img src="${p.midia}">`}</div>
+      <div class="post-actions">
+        <button class="like-btn">${liked?"❤️":"🤍"}</button> <span class="like-count">${p.likes.length}</span>
+      </div>
+      <div class="comment-section">
+        <input type="text" placeholder="💬 Comente algo..."> 
+        <button>Enviar</button>
+        <div class="comments">${p.comentarios.map(c=>`<div class='comment'><b>${c.user}:</b> ${c.text}</div>`).join("")}</div>
+      </div>
+    `;
+    const likeBtn = div.querySelector(".like-btn");
+    const likeCount = div.querySelector(".like-count");
+    likeBtn.onclick = ()=>{
+      const idx = p.likes.indexOf(usuarioLogado.nome);
+      if(idx===-1)p.likes.push(usuarioLogado.nome); else p.likes.splice(idx,1);
+      likeCount.innerText=p.likes.length;
+      likeBtn.innerText=p.likes.includes(usuarioLogado.nome)?"❤️":"🤍";
+      salvarDados();
+    }
+    const commentInput = div.querySelector(".comment-section input");
+    const commentBtn = div.querySelector(".comment-section button");
+    const commentDiv = div.querySelector(".comments");
+    commentBtn.onclick = ()=>{
+      const txt = commentInput.value.trim(); if(!txt)return;
+      p.comentarios.push({user:usuarioLogado.nome,text:txt});
+      commentDiv.innerHTML = p.comentarios.map(c=>`<div class='comment'><b>${c.user}:</b> ${c.text}</div>`).join("");
+      commentInput.value="";
+      salvarDados();
+    }
+    feed.appendChild(div);
+  });
+}
+
+// Postar
+function postar(){
+  const f=document.createElement("input"); f.type="file"; f.accept="image/*,video/*";
+  f.onchange=e=>{
+    const file=e.target.files[0]; if(!file)return;
+    const r=new FileReader();
+    r.onload=ev=>{
+      posts.unshift({usuario:usuarioLogado.nome,fotoPerfil:usuarioLogado.foto,midia:ev.target.result,likes:[],comentarios:[]});
+      salvarDados();carregarFeed();
+    }
+    r.readAsDataURL(file);
+  }
+  f.click();
+}
+
+// Pesquisar usuários
+function pesquisarUsuarios(){
+  const t=searchInput.value.trim().toLowerCase();
+  searchResults.innerHTML="";
+  if(t==="") return;
+  usuarios.filter(u=>u.nome.toLowerCase()===t).forEach(u=>{
+    const d=document.createElement("div");
+    d.style="padding:10px;background:#1b233a;margin:5px;border-radius:10px;border:1px solid #3498db;cursor:pointer;display:flex;align-items:center;";
+    d.innerHTML=`<img src="${u.foto}" style="width:40px;height:40px;border-radius:50%;border:2px solid #3498db;margin-right:10px;"><b>${u.nome}</b>`;
+    d.onclick=()=>verPerfilPublico(u.nome);
+    searchResults.appendChild(d);
+  });
+}
+
+// Perfil público
+function verPerfilPublico(n){
+  const u=usuarios.find(u=>u.nome===n);
+  usuarioVisualizado=u;
+  homePage.style.display="none"; perfilPage.style.display="none"; perfilPublicoPage.style.display="flex";
+  fotoOutro.src=u.foto; nomeOutro.innerText=u.nome; bioOutro.innerText=u.bio;
+  seguidoresOutro.innerText=u.seguidores.length; seguindoOutro.innerText=u.seguindo.length;
+  seguirBtn.innerText=usuarioLogado.seguindo.includes(u.nome)?"Deixar de seguir":"Seguir";
+}
+
+// Seguir
+function alternarSeguir(){
+  const idxLog=usuarios.findIndex(u=>u.nome===usuarioLogado.nome);
+  const idxOut=usuarios.findIndex(u=>u.nome===usuarioVisualizado.nome);
+  if(usuarioLogado.seguindo.includes(usuarioVisualizado.nome)){
+    usuarioLogado.seguindo=usuarioLogado.seguindo.filter(x=>x!==usuarioVisualizado.nome);
+    usuarios[idxOut].seguidores=usuarios[idxOut].seguidores.filter(x=>x!==usuarioLogado.nome);
+  }else{
+    usuarioLogado.seguindo.push(usuarioVisualizado.nome);
+    usuarios[idxOut].seguidores.push(usuarioLogado.nome);
+  }
+  usuarios[idxLog]=usuarioLogado;
+  salvarDados();
+  verPerfilPublico(usuarioVisualizado.nome);
+  atualizarStats();
+}
+
+// Chat privado
+function abrirChat(){
+  homePage.style.display="none"; perfilPage.style.display="none"; perfilPublicoPage.style.display="none"; chatPage.style.display="flex";
+  chatList.innerHTML=""; chatWindow.style.display="none";
+  const contatos=usuarios.filter(u=>usuarioLogado.seguindo.includes(u.nome));
+  if(contatos.length===0){
+    const p=document.createElement("p"); p.innerText="Você não segue nenhum usuário ainda."; p.style.color="#3498db"; p.style.textAlign="center"; chatList.appendChild(p); return;
+  }
+  contatos.forEach(u=>{
+    const btn=document.createElement("button"); btn.innerText=u.nome;
+    btn.onclick=()=>abrirConversa(u.nome); chatList.appendChild(btn);
+  });
+}
+function abrirConversa(n){chatAtivo=n; chatWindow.style.display="flex"; chatList.style.display="none"; mostrarMensagens();}
+function mostrarMensagens(){const key=[usuarioLogado.nome,chatAtivo].sort().join(""); const msgs=mensagens[key]||[]; mensagensChat.innerHTML=msgs.map(m=>`<p><b>${m.de}:</b> ${m.texto}</p>`).join("");}
+function enviarMensagem(){const txt=msgInput.value.trim(); if(!txt)return; const key=[usuarioLogado.nome,chatAtivo].sort().join(""); if(!mensagens[key])mensagens[key]=[]; mensagens[key].push({de:usuarioLogado.nome,texto:txt}); msgInput.value=""; salvarDados(); mostrarMensagens();}
+function abrirChatPrivado(){abrirChat(); abrirConversa(usuarioVisualizado.nome);}
+
+// Secrets 🔒
+function abrirSecrets(){homePage.style.display="none"; secretPage.style.display="flex"; secretChats.innerHTML="";}
+function abrirSecretChat(tipo){
+  secretChats.innerHTML="";
+  let key=tipo+"_chat";
+  if(!mensagens[key])mensagens[key]=[];
+  const div=document.createElement("div"); div.className="chat-window"; div.style.display="flex"; div.style.flexDirection="column"; div.style.width="100%";
+  const msgDiv=document.createElement("div"); msgDiv.style.width="100%"; msgDiv.style.height="300px"; msgDiv.style.overflowY="auto"; msgDiv.style.background="#1b233a"; msgDiv.style.borderRadius="15px"; msgDiv.style.padding="10px";
+  const inputDiv=document.createElement("div"); inputDiv.className="chat-input"; 
+  const input=document.createElement("input"); input.placeholder="Digite uma mensagem...";
+  const btn=document.createElement("button"); btn.innerText="Enviar"; btn.onclick=()=>{const txt=input.value.trim(); if(!txt)return; mensagens[key].push({de:usuarioLogado.nome,texto:txt}); input.value=""; salvarDados(); renderSecretMsgs();};
+  inputDiv.appendChild(input); inputDiv.appendChild(btn); div.appendChild(msgDiv); div.appendChild(inputDiv); secretChats.appendChild(div);
+  renderSecretMsgs();
+  function renderSecretMsgs(){msgDiv.innerHTML=mensagens[key].map(m=>`<p><b>${m.de}:</b> ${m.texto}</p>`).join(""); msgDiv.scrollTop=msgDiv.scrollHeight;}
+}
+
+// Painel ADM
+function abrirPainelADM(){
+  const senhaAdm=prompt("Digite a senha de administrador:");
+  if(senhaAdm !== "12345") return alert("Senha incorreta!");
+  homePage.style.display="none"; perfilPage.style.display="none"; perfilPublicoPage.style.display="none"; chatPage.style.display="none"; secretPage.style.display="none"; admPage.style.display="flex";
+  const tbody=admTableBody; tbody.innerHTML="";
+  usuarios.forEach(u=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td>${u.nome}</td><td>${u.seguidores.length}</td><td>${u.seguindo.length}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+// Inicializar
+abrirAuth();
+</script>
+</body>
+</html>
